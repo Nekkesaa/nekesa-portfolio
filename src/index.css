@@ -1,5 +1,26 @@
+/* =====================================
+   DESIGN TOKENS
+===================================== */
 
-/* Global reset */
+:root {
+  --haze: #D9D2E6;
+  --haze-deep: #C9BFDC;
+  --plum: #1F1120;
+  --plum-muted: rgba(31, 17, 32, 0.72);
+  --citron: #D6F23A;
+  --line: rgba(31, 17, 32, 0.2);
+
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Hanken Grotesk", "Segoe UI", Arial, sans-serif;
+
+  /* Side padding for full-width sections so their content
+     lines up with the 1180px centred column */
+  --gutter: max(6%, calc((100% - 1180px) / 2));
+}
+
+/* =====================================
+   GLOBAL RESET
+===================================== */
 
 * {
   box-sizing: border-box;
@@ -14,12 +35,9 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  font-family:
-    "Segoe UI",
-    Arial,
-    sans-serif;
-  background: #17121F;
-  color: #E7DDF3;
+  font-family: var(--font-sans);
+  background: var(--haze);
+  color: var(--plum);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -36,9 +54,10 @@ img {
 }
 
 ::selection {
-  color: #F5F0E6;
-  background: #59358C;
+  color: var(--plum);
+  background: var(--citron);
 }
+
 /* =====================================
    HERO PROFILE PHOTO
 ===================================== */
