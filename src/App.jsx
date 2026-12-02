@@ -182,8 +182,8 @@ function App() {
           <article className="project-card">
             <div className="project-screenshot">
               <img
-                src="/images/expense-tracker.png"
-                alt="Expense Tracker application interface"
+                src="/images/edga-security.png"
+                alt="Edga Security Systems website homepage"
                 onError={(event) => {
                   event.currentTarget.style.display = "none";
                 }}
@@ -191,18 +191,24 @@ function App() {
             </div>
 
             <div className="project-content">
-              <p className="project-type">Web application, finance</p>
-              <h3>Expense Tracker</h3>
+              <p className="project-type">Website, security company</p>
+              <h3>Edga Security Systems</h3>
 
               <p className="project-description">
-                A personal finance application built to record and manage
-                expenses, using a Python backend and a MySQL database.
+                A website for a security company that presents its
+                services and lets visitors request a quote through a form
+                that sends the enquiry by email.
               </p>
 
               <div className="tech-stack">
-                <span className="tech-tag">Python</span>
-                <span className="tech-tag">Flask</span>
-                <span className="tech-tag">MySQL</span>
+                <span className="tech-tag">HTML</span>
+                <span className="tech-tag">CSS</span>
+                <span className="tech-tag">JavaScript</span>
+                <span className="tech-tag">Vite</span>
+              </div>
+
+              <div className="project-links">
+                <span className="project-link-placeholder">In progress</span>
               </div>
             </div>
           </article>
