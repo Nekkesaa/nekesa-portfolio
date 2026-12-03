@@ -1,26 +1,40 @@
+import { useState } from "react";
 import "./App.css";
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <div className="portfolio">
-      {/* Navigation */}
-      <nav className="navbar">
-        <a href="#home" className="logo">
+      {/* Navigation (floating) */}
+      <nav className={`navbar${menuOpen ? " is-open" : ""}`}>
+        <a href="#home" className="logo" onClick={closeMenu}>
           <i>Nekesa.Ke</i>
           <span>.</span>
         </a>
 
-        <div className="nav-links">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
-          <a href="#contact">Contact</a>
+        <div className="nav-links" id="nav-links">
+          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#projects" onClick={closeMenu}>Projects</a>
+          <a href="#skills" onClick={closeMenu}>Skills</a>
+          <a href="#education" onClick={closeMenu}>Education</a>
+          <a href="#contact" onClick={closeMenu}>Contact</a>
         </div>
 
         <a href="#contact" className="nav-cta">
           Let's connect
         </a>
+
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="nav-links"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? "Close" : "Menu"}
+        </button>
       </nav>
 
       {/* Hero section */}
@@ -154,8 +168,8 @@ function App() {
           <article className="project-card">
             <div className="project-screenshot">
               <img
-                src="/images/agrostock.png"
-                alt="AGROSTOCK application interface"
+                src="/images/grci.png"
+                alt="GRCI church project interface"
                 onError={(event) => {
                   event.currentTarget.style.display = "none";
                 }}
@@ -163,17 +177,27 @@ function App() {
             </div>
 
             <div className="project-content">
-              <p className="project-type">Desktop or web application</p>
-              <h3>AGROSTOCK</h3>
+              <p className="project-type">Web application, church</p>
+              <h3>GRCI</h3>
 
               <p className="project-description">
-                An agriculture-focused inventory management project built
-                to support the organization and tracking of stock.
+                A team-built web application for a church, developed with
+                Django and managed through a shared Git workflow with
+                branches, code review and automated checks on every
+                change.
               </p>
 
               <div className="tech-stack">
-                <span className="tech-tag">C#</span>
-                <span className="tech-tag">.NET</span>
+                <span className="tech-tag">Python</span>
+                <span className="tech-tag">Django</span>
+                <span className="tech-tag">Git</span>
+                <span className="tech-tag">GitHub Actions</span>
+              </div>
+
+              <div className="project-links">
+                <span className="project-link-placeholder">
+                  Team project
+                </span>
               </div>
             </div>
           </article>
@@ -222,8 +246,8 @@ function App() {
         <div className="section-heading">
           <h2>Technical skills</h2>
           <p>
-            Technologies I'm working with, building on, and continuing to
-            explore as I grow as a software developer.
+            The few technologies I'm focusing on right now, and how far
+            along I am with each.
           </p>
         </div>
 
@@ -242,52 +266,28 @@ function App() {
           </article>
 
           <article className="skill-card">
-            <h3>Programming languages</h3>
+            <h3>Backend</h3>
             <p className="skill-description">
-              Developing programming and problem-solving skills.
+              The logic and data handling behind applications.
             </p>
             <div className="skill-tags">
               <span className="skill-tag skill-learning">Python</span>
-              <span className="skill-tag skill-learning">Java</span>
-              <span className="skill-tag skill-coursework">C#</span>
-            </div>
-          </article>
-
-          <article className="skill-card">
-            <h3>Databases</h3>
-            <p className="skill-description">
-              Working with relational databases and SQL queries.
-            </p>
-            <div className="skill-tags">
-              <span className="skill-tag skill-strong">SQL</span>
-              <span className="skill-tag skill-strong">MySQL</span>
-            </div>
-          </article>
-
-          <article className="skill-card">
-            <h3>Frameworks &amp; platforms</h3>
-            <p className="skill-description">
-              Exploring tools for backend and application development.
-            </p>
-            <div className="skill-tags">
               <span className="skill-tag skill-learning">Flask</span>
-              <span className="skill-tag skill-learning">Django</span>
+              <span className="skill-tag skill-coursework">C#</span>
               <span className="skill-tag skill-coursework">.NET</span>
             </div>
           </article>
 
           <article className="skill-card">
-            <h3>Development tools</h3>
+            <h3>Databases and tools</h3>
             <p className="skill-description">
-              Tools I use to write, manage, and run code.
+              Relational databases and version control.
             </p>
             <div className="skill-tags">
+              <span className="skill-tag skill-strong">SQL</span>
+              <span className="skill-tag skill-strong">MySQL</span>
               <span className="skill-tag">Git</span>
               <span className="skill-tag">GitHub</span>
-              <span className="skill-tag">VS Code</span>
-              <span className="skill-tag">NetBeans</span>
-              <span className="skill-tag">Visual Studio</span>
-              <span className="skill-tag">XAMPP</span>
             </div>
           </article>
         </div>
